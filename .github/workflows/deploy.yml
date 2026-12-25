@@ -1,0 +1,37 @@
+name: Deploy to Firebase Hosting
+
+# OPTIONAL auto-deploy: publish the site every time you push to `main`.
+# Before using it:
+#   1. `firebase login:ci` on your computer → gives you a token,
+#      add it as the repository secret  FIREBASE_TOKEN
+#      (GitHub → repo → Settings → Secrets and variables → Actions)
+#   2. add the NEXT_PUBLIC_FIREBASE_* values as repository secrets
+#      (they are public config values, but .env is not committed)
+#   3. enable Firestore / Storage / the Firestore rules deployment
+#      once manually from your computer (see README), then push.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm i -g firebase-tools@latest
+      - run: firebase deploy --project unicorn-499101
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
+          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET }}
+          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
+          NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_APP_ID }}
+          ADMIN_SECRET_PATH: ${{ secrets.ADMIN_SECRET_PATH }}

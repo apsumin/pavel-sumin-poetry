@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f7f5f1;
+  --ink: #1c1b19;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* font-size preference for partially sighted visitors */
+html[data-fontscale="s"] {
+  font-size: 93.75%;
+}
+html[data-fontscale="l"] {
+  font-size: 118.75%;
+}
+
+body {
+  @apply bg-paper text-ink antialiased dark:bg-ink2 dark:text-paper2;
+  font-family: "PT Sans", system-ui, Arial, sans-serif;
+}
+
+::selection {
+  background: rgba(110, 43, 38, 0.22);
+}
+
+/* keyboard focus must always be visible */
+:focus-visible {
+  outline: 2px solid #6e2b26;
+  outline-offset: 2px;
+}
+html.dark :focus-visible {
+  outline-color: #b5b1a9;
+}
+
+.skip-link {
+  @apply absolute left-4 top-4 z-50 -translate-y-24 rounded-md border border-hairline bg-paper2 px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-transform dark:border-hairline2 dark:bg-night dark:text-paper2;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* poem typography */
+.poem-body {
+  @apply font-serif whitespace-pre-line text-[1.06rem] leading-[2.05];
+}
+
+/* small player range input */
+input[type="range"].player-range {
+  -webkit-appearance: none;
+  appearance: none;
+  @apply h-1 w-full cursor-pointer rounded-full bg-hairline dark:bg-hairline2;
+}
+input[type="range"].player-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  @apply h-3.5 w-3.5 rounded-full border-2 border-paper bg-accent dark:border-ink2;
+}
+input[type="range"].player-range::-moz-range-thumb {
+  @apply h-3.5 w-3.5 rounded-full border-2 border-paper bg-accent dark:border-ink2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

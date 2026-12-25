@@ -1,0 +1,30 @@
+{
+  "poems": [
+    {
+      "slug": "primer-stiha",
+      "title": "Название стихотворения",
+      "category": "philosophy",
+      "dedication": "посвящается дочерям",
+      "year": 2024,
+      "text": "Первая строфа, первая строка,\nвторая строка\nтретья строка\n\nВторая строфа…",
+      "published": true
+    }
+  ],
+  "songs": [
+    {
+      "title": "Название песни",
+      "poemSlug": "primer-stiha",
+      "file": "pesnya.m4a",
+      "duration": 168,
+      "sunoStyle": "русский романс, фортепиано, мужской бархатный баритон, медленный темп",
+      "sunoLyrics": "[Verse]\nПервая строфа…\n\n[Chorus]\nПрипев…",
+      "published": true
+    }
+  ],
+  "about": {
+    "authorName": "Павел Сумин",
+    "subtitle": "Стихи и песни",
+    "bio": "Первый абзац биографии.\n\nВторой абзац.",
+    "portraitPath": ""
+  }
+}

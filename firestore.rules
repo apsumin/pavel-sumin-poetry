@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Firestore security rules.
+//  - everyone may READ published poems/songs and the about settings
+//  - only the authenticated admin (custom claim `admin: true`, see
+//    scripts/set-admin-claim.mjs) may write anything
+//  - public reads must filter on published == true (the site does this),
+//    so drafts stay invisible to visitors and to search engines
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /poems/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /songs/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // everything else is denied
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
