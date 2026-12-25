@@ -19,4 +19,4 @@ export const CATEGORIES = [
 ] as const;
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://unicorn-499101.web.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pavel-sumin-poetry.web.app";

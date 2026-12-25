@@ -16,10 +16,10 @@ Russian. The design is deliberately quiet: paper-white background, ink-black
 serif typography, one restrained burgundy accent, dark mode, adjustable text
 size.
 
-The site is a **static-friendly Next.js app served by Firebase Hosting on your
-Google Cloud project `unicorn-449101`**, with Firestore as the content
-database, Firebase Storage for audio files, and Firebase Auth protecting the
-admin panel.
+The site is a Next.js app served by **Firebase Hosting on your Google Cloud
+project `pavel-sumin-poetry`**, with Firestore as the content database,
+Firebase Storage for audio files, and Firebase Auth protecting the admin
+panel.
 
 ---
 
@@ -39,7 +39,7 @@ scripts/set-admin-claim.mjs marks your login as site administrator
 content/import.example.json example manifest for the import script
 firestore.rules             security rules (public reads of published content)
 storage.rules               audio/images: public read, admin-only writes
-firebase.json, .firebaserc Firebase deploy configuration (project unicorn-449101)
+firebase.json, .firebaserc Firebase deploy configuration (project pavel-sumin-poetry)
 .github/workflows/deploy.yml optional auto-deploy on push to main
 ```
 
@@ -72,14 +72,12 @@ operating on in-memory copies (edits are not stored).
 From the project folder:
 
 ```bash
-git init
 git add .
-git commit -m "Pavel Sumin poetry and songs web site"
-git branch -M main
-git remote add origin https://github.com/apsumin/<repo-name>.git
-git push -u origin main
+git commit -m "Switch to GCP project pavel-sumin-poetry"
+git push
 ```
 
+(The initial upload `git init … git push -u origin main` is already done.)
 Recommended repository name: `pavel-sumin-poetry`. A **private** repository is
 recommended (family content); public also works — the configuration values in
 `.env` are public identifiers, not secrets. `service-account.json` (used only
@@ -89,33 +87,74 @@ for the import scripts) is gitignored — never commit it.
 
 ## 4. Deploy to Google Cloud (Firebase)
 
-Firebase runs **inside your existing GCP project** `unicorn-449101` with your
-billing account. Expected real-world cost: **$0–1 per month** (free daily
-quotas cover thousands of visits; audio storage of ~100 MB costs fractions of
-a cent).
+Firebase runs **inside your existing GCP project `pavel-sumin-poetry`**.
+Expected real-world cost: **$0–1 per month** (free daily quotas cover
+thousands of visits; audio storage of ~100 MB costs fractions of a cent).
 
-### Step 1 — Enable Firebase on the project
+> **You created `pavel-sumin-poetry` in the Google Cloud Console and it is
+> not visible in the Firebase Console? That is normal.** The Firebase Console
+> only lists projects that already have Firebase added to them — a plain GCP
+> project does not appear there automatically. Fix it once (Step 2 below):
+> <https://console.firebase.google.com> → **Add project** → `pavel-sumin-poetry`
+> appears in the list of *existing* Google Cloud projects → select it →
+> **Continue**. No second project is created; Firebase is simply enabled
+> inside your existing project, on the same billing account.
 
-1. Go to <https://console.firebase.google.com> → **Add project** → choose
-   **unicorn-449101** (existing GCP project) → continue, do not enable
-   analytics (or enable, optional).
-2. You will be asked to upgrade to the **Blaze (pay-as-you-go) plan** —
-   required since October 2024 for Cloud Storage. It uses your billing account
-   `018FF8-E01243-2DEE4A` and still includes the free daily quotas.
+### Step 1 — Find your exact Project ID (do this first)
 
-### Step 2 — Create Firestore, Storage, Authentication
+The **project name** (`pavel-sumin-poetry`) and the **project ID** are not
+the same thing. If the plain ID was already taken globally, Google appended a
+suffix — e.g. `pavel-sumin-poetry-428901`. Everything below (`.firebaserc`,
+`.env`, your `web.app` URL, the Storage bucket) uses the **ID**.
 
-In the Firebase console for `unicorn-449101`:
+Find yours — any one of these:
+
+- Google Cloud Console (<https://console.cloud.google.com>) → project picker
+  at the top → the ID is the second line, under the project name;
+- Firebase Console (after Step 2) → Project settings (⚙) → General →
+  *Project ID*;
+- or `gcloud projects list` if you have the gcloud CLI.
+
+**If your ID is exactly `pavel-sumin-poetry`** — nothing to change, the
+repository is already configured. **If it has a suffix**, fix two files and
+one value:
+
+```bash
+# .firebaserc — replace "pavel-sumin-poetry" with your full ID
+# .env        — same ID in PROJECT_ID, AUTH_DOMAIN, STORAGE_BUCKET
+firebase use <your-full-project-id>   # alternative to editing .firebaserc
+```
+
+### Step 2 — Add Firebase to the GCP project (+ billing, + Blaze)
+
+1. Go to <https://console.firebase.google.com> — signed in with the **same
+   Google account** that owns the project (check the avatar, top right).
+2. Click **Add project** → select **`pavel-sumin-poetry`** from the list of
+   your existing Google Cloud projects → **Continue** → Google Analytics is
+   optional (you can disable it) → **Create project / Continue**.
+3. **Billing.** The project must be linked to your billing account
+   `018FF8-E01243-2DEE4A` (linked automatically if you chose it when creating
+   the project; otherwise Google Cloud Console → **Billing** → *Link billing
+   account* → select it).
+4. You will be asked to upgrade to the **Blaze (pay-as-you-go) plan** —
+   required since October 2024 for Cloud Storage. It keeps the same free
+   daily quotas; you only pay beyond them, which this site will not.
+
+### Step 3 — Create Firestore, Storage, Authentication
+
+In the Firebase console for `pavel-sumin-poetry`:
 
 1. **Build → Firestore Database** → Create database → Production mode →
    region `europe-west` (closest to the audience).
 2. **Build → Storage** → Get started → same region. This creates the bucket
-   `unicorn-449101.appspot.com`.
+   (for projects created after October 2024 it is named
+   `pavel-sumin-poetry.firebasestorage.app`; the console shows the exact name
+   — use that value in `.env`).
 3. **Build → Authentication** → Get started → enable sign-in provider
    **Email/Password**. Then **Users → Add user** → your email + a strong
    password (this is the admin login).
 
-### Step 3 — Register a Web app and fill .env
+### Step 4 — Register a Web app and fill .env
 
 1. **Project settings (⚙) → General → Your apps → Web (`</>`)** → register
    (name: *poetry site*). Copy the **config** values shown.
@@ -125,14 +164,16 @@ In the Firebase console for `unicorn-449101`:
    cp .env.example .env
    ```
 
-   Fill `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`,
-   `NEXT_PUBLIC_FIREBASE_APP_ID` (the other three lines are already
-   pre-filled for `unicorn-449101`).
+   Fill `NEXT_PUBLIC_FIREBASE_API_KEY`,
+   `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` and
+   `NEXT_PUBLIC_FIREBASE_APP_ID`; verify the three pre-filled lines — they
+   already say `pavel-sumin-poetry` (adjust if your Project ID has a suffix,
+   and match the exact bucket name from the config snippet).
 
    Optionally set `ADMIN_SECRET_PATH` — the secret admin URL segment (default
    `admin-x7k2`). **Set it before the first deploy and keep it private.**
 
-### Step 4 — Install the Firebase CLI and deploy the security rules
+### Step 5 — Install the Firebase CLI and deploy the security rules
 
 ```bash
 npm install -g firebase-tools@latest
@@ -140,10 +181,11 @@ firebase login            # opens a browser, log in with the Google account
 firebase deploy --only firestore:rules,firestore.indexes,storage
 ```
 
-The project is already selected (`.firebaserc` → `unicorn-449101`). If the
-CLI asks, choose the existing project, do **not** create a new one.
+The project is pre-selected (`.firebaserc` → `pavel-sumin-poetry`). If the
+CLI cannot find it or your ID has a suffix, run `firebase use --add` and
+pick the project from the list — do **not** create a new one.
 
-### Step 5 — Make your login the administrator
+### Step 6 — Make your login the administrator
 
 1. **Project settings → Service accounts → Generate new private key** → save
    the file as `service-account.json` **in the project root** (gitignored).
@@ -158,7 +200,7 @@ CLI asks, choose the existing project, do **not** create a new one.
 
 This sets the `admin: true` claim that the Firestore and Storage rules check.
 
-### Step 6 — Deploy the site
+### Step 7 — Deploy the site
 
 ```bash
 firebase deploy
@@ -170,10 +212,12 @@ Next.js deployment on Firebase). If the CLI asks to enable APIs
 (Cloud Run / Cloud Build / Artifact Registry), agree — or run
 `gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com`.
 
-When finished the CLI prints two live URLs:
+When finished the CLI prints your live URL:
 
-- `https://unicorn-499101.web.app` (and `…firebaseapp.com`) — your site,
-  served over Google's CDN with automatic SSL.
+- `https://pavel-sumin-poetry.web.app` (and `…firebaseapp.com`) — your site,
+  served over Google's CDN with automatic SSL. *(If your Project ID has a
+  suffix, the URL uses the full ID, e.g.
+  `https://pavel-sumin-poetry-428901.web.app`.)*
 
 Every future content change (new poem, new song) happens **through the admin
 panel — no redeploy needed**. `firebase deploy` is only needed for code
@@ -184,8 +228,8 @@ changes. Data updates appear on the public pages within ~60 seconds
 
 ## 5. Using the admin panel (daily workflow)
 
-Open **`https://unicorn-499101.web.app/admin-x7k2`** (or your
-`ADMIN_SECRET_PATH`) and log in with the email/password from Step 2.
+Open **`https://pavel-sumin-poetry.web.app/admin-x7k2`** (or your
+`ADMIN_SECRET_PATH`) and log in with the email/password from Step 3.
 
 ### Add a poem
 
@@ -250,7 +294,7 @@ keep working — the microphone is simply disabled with an explanation.
 
 ## 7. Podcast feed
 
-`https://unicorn-499101.web.app/rss.xml` is a podcast RSS feed of all
+`https://pavel-sumin-poetry.web.app/rss.xml` is a podcast RSS feed of all
 published songs. Subscribe to it in any podcast app (Apple Podcasts → add
 show by URL, Pocket Casts, Podcast Addict…) — new songs appear automatically.
 
@@ -264,7 +308,7 @@ For the initial 40+ poems (faster than the admin panel):
    poems (title/category/text…), songs (title, `poemSlug`, audio file,
    Suno style, Suno lyrics), about.
 2. Put the audio files into `content/audio/`.
-3. Have `service-account.json` in the project root (Step 5.1).
+3. Have `service-account.json` in the project root (Step 6.1).
 4. Run:
 
    ```bash
@@ -285,6 +329,8 @@ Poems are keyed by slug; re-running updates rather than duplicates.
    secrets: `FIREBASE_TOKEN`, all six `NEXT_PUBLIC_FIREBASE_*` values,
    `ADMIN_SECRET_PATH`.
 3. Push to `main` — the site redeploys automatically.
+   (If your Project ID has a suffix, also update `--project` in
+   `.github/workflows/deploy.yml`.)
 
 ---
 
@@ -299,8 +345,9 @@ Poems are keyed by slug; re-running updates rather than duplicates.
 
 **Set a budget alert (recommended):** GCP Console → Billing
 (`018FF8-E01243-2DEE4A`) → **Budgets & alerts → Create budget** → select the
-project → budget amount **$1** with an alert at 100 % (and optionally $5 as
-a hard notification). The site should stay far below these numbers.
+`pavel-sumin-poetry` project → budget amount **$1** with an alert at 100 %
+(and optionally $5 as a hard notification). The site should stay far below
+these numbers.
 
 ---
 
@@ -308,9 +355,11 @@ a hard notification). The site should stay far below these numbers.
 
 | Symptom | Fix |
 | --- | --- |
-| Deploy fails with a Storage / 403 permission error | The project must be on the **Blaze** plan (Step 1) and Storage created (Step 2.2) |
+| **`pavel-sumin-poetry` is not visible in the Firebase Console** | Normal for a project created in the Google Cloud Console. Firebase Console → **Add project** → select it (see the note at the top of §4). Also check you are signed in with the same Google account |
+| Deploy fails with a Storage / 403 permission error | The project must be on the **Blaze** plan (Step 2.4) and Storage created (Step 3.2) |
 | `firebase deploy` asks about APIs | Enable Cloud Run / Cloud Build / Artifact Registry when prompted |
-| Admin panel says wrong email/password | Authentication → Email/Password provider must be enabled and the user created (Step 2.3) |
+| CLI says the project in `.firebaserc` does not exist | Your Project ID has a suffix — run `firebase use --add` and pick the real one (Step 1) |
+| Admin panel says wrong email/password | Authentication → Email/Password provider must be enabled and the user created (Step 3.3) |
 | Admin panel shows demo banner after setup | `.env` values missing or dev server not restarted; re-run `npm run dev` / `firebase deploy` |
 | Rules reject admin writes | Run `scripts/set-admin-claim.mjs your@email.com`, then log out and back in |
 | First page load takes ~2 s | Cloud Run cold start — normal, disappears under any traffic; set `minInstances` in `firebase.json` if desired |
