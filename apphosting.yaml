@@ -1,11 +1,11 @@
 # apphosting.yaml
 env:
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    value: ""
+    value: "AIzaSyDohj9XoctfUT_WL9rYQ7xwv1W0r1wZVsg"
   - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-    value: ""
+    value: "282060791589"
   - variable: NEXT_PUBLIC_FIREBASE_APP_ID
-    value: ""
+    value: "1:282060791589:web:542c1ad7043b2b64d9c4cc"
   - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
     value: "pavel-sumin-poetry"
   - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
