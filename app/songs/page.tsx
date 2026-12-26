@@ -1,7 +1,7 @@
 import { getPoems, getSongs } from "@/lib/data";
 import SongsIndex from "@/components/songs-index";
 
-export const revalidate = 60;
+export const revalidate = 10;
 
 export const metadata = {
   title: "Песни",

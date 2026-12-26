@@ -1,7 +1,7 @@
 import { getSettings } from "@/lib/data";
 import AboutView from "@/components/about-view";
 
-export const revalidate = 60;
+export const revalidate = 10;
 
 export const metadata = {
   title: "Об авторе",

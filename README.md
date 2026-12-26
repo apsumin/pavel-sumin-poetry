@@ -224,6 +224,15 @@ panel — no redeploy needed**. `firebase deploy` is only needed for code
 changes. Data updates appear on the public pages within ~60 seconds
 (cache revalidation).
 
+
+https://pavel-sumin-poetry.web.app/admin-x7k2
+
+
+
+git add . && git commit -m "Faster content refresh + backup tooling" && git push
+firebase deploy
+
+
 ---
 
 ## 5. Using the admin panel (daily workflow)

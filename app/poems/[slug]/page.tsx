@@ -5,7 +5,7 @@ import { getPoemBySlug, getSongs } from "@/lib/data";
 import { poemExcerpt } from "@/lib/utils";
 import PoemView from "@/components/poem-view";
 
-export const revalidate = 60;
+export const revalidate = 10;
 
 type Props = { params: Promise<{ slug: string }> };
 

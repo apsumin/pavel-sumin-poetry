@@ -1,0 +1,55 @@
+{
+  "poems": [
+    {
+      "slug": "vsyu-zhizn-zhivem-sredi-zhenschin",
+      "title": "«Всю жизнь живём среди женщин»",
+      "category": "love",
+      "dedication": "",
+      "year": 1976,
+      "text": "Мы всю жизнь живём среди женщин —\nИзнутри их живём и снаружи.\nИ понять стремимся тем меньше,\nЧем в их жизнь проникаем глубже.\n\nНо и в этой беде, наверное,\nВиноваты не только мужчины.\nХочет женщина стать неверной,\nЧтобы быть беззаветно любимой.\n\nХочет женщина очень быстро\nПолучить все права желанной,\nИ глаза, сохранив лучистыми,\nНикогда не привыкнут к обману.\n\nИ, считая обман священным,\nНастоящая женщина сможет\nСохранить верность сердца пленного\nПод холодной неверностью кожи.\n\nИ когда наступает утро,\nНе обиженная разлукой,\nНе состарившись, станет мудрой,\nКрасотою оправив муку.",
+      "published": true,
+      "createdAt": 1798287509269
+    },
+    {
+      "slug": "ya-stihi-pishu-tolko-v-goresti",
+      "title": "«Я стихи пишу только в горести»",
+      "category": "philosophy",
+      "dedication": "",
+      "year": 1980,
+      "text": "Я стихи пишу только в горести,\nхотя сам я не грустный, нет.\nВ обрамлённые рифмы и повести —\nрасстрелявший себя поэт.\n\nНичего не пишу я в радости —\nЭто так, ведь понять легко.\nЯ от юности и до старости\nОчень мало создам стихов.",
+      "published": true,
+      "createdAt": 1798286277731
+    }
+  ],
+  "songs": [
+    {
+      "id": "lC7OlGqCmpKUKis2F8iv",
+      "title": "Leise aufgestiegen",
+      "poemSlug": "",
+      "file": "1798259683782-Leise_aufgestiegen.m4a",
+      "sunoStyle": "Baroque passacaglia, solemn slow vocal lament in German, strict triple meter 3/4 around 60 BPM, continuous repeating bass ostinato throughout the whole song, baroque chamber ensemble: harpsichord, pipe organ, cello, violins and strings, expressive mature male baritone vocals in German, male vocals only, each verse a new variation over the same ostinato, mournful majestic meditative character, philosophical and elegiac, minor key, spacious cathedral-like reverberation, no drums, no pop elements, no electric instruments, opens with spoken word male narration in German",
+      "sunoLyrics": "[Spoken Word Intro]\n«Nun bist du tot und leise aufgestiegen»\nEin Lied nach den Versen von Pawel Sumin.\n(spoken solemnly and quietly in German, warm male voice, free speech rhythm, no melody, over the first statement of the bass ostinato and soft organ)\n\n[Instrumental Intro]\n(solemn bass ostinato stated alone, harpsichord and pipe organ, strings joining, slow processional tempo)\n\n[Verse 1]\n(quiet solemn narration over the ostinato, grave and tender, harpsichord accompaniment)\nNun bist du tot und leise aufgestiegen,\nein Ozean der Trauer, tief und schwer.\nDu hast verloren alle, die du liebst,\ndoch dich verloren die Lebenden nicht.\n\n[Verse 2]\n(deeper grief, intimate sorrowful delivery, cello and strings under the voice)\nDu wirst sie nie mehr sehen, nie mehr küssen,\nihre Tränen nicht wischen, nicht trocknen.\nFür die, die lebend von dir fortgegangen,\nzu deinen Träumen können sie nicht gelangen.\n\n[Verse 3]\n(the ostinato grows into the great motif of loneliness, fuller strings, solemn build)\nAuch wenn du jenen träumst, die nicht mehr leben,\ndoch siehst du sie nicht wieder in der Welt.\nDas große Motiv der Einsamkeit erklingt\nin dir, dort auf dem gemeinsamen Feld.\n\n[Instrumental Interlude]\n(brief ostinato variation, strings and organ alone, mournful, short)\n\n[Verse 4]\n(philosophical climax, organ swell, measured passionate delivery)\nDas Schlagen der noch lebenden Herzen\nvernehme ich als Stimme der Prophetie,\ndenn Leben, Geburt und Zeugung, schließlich,\nist das Verschmelzen der Einsamkeiten.\n\n[Verse 5]\n(luminous hopeful turn, warmer lighter colors over the same ostinato, gentle majesty)\nWundersame Schönheit wohnt in der Natur,\nim Glauben, dass wir ewig walten,\nund die Güte aller Evangelisten,\ndie den Tod für unmenschlich halten.\n\n[Verse 6]\n(monumental quiet conclusion, unhurried, voice sinking into the fading ostinato)\nFür des Lebens Glück bezahlten wir mit dem Tod,\nim Rausch des Daseins können wir nicht entscheiden:\nwas besser ist — das Leben satt, im Grabe liegen,\noder ewig als Denkmal, vom Leben geschieden.\n\n[Outro]",
+      "duration": 323,
+      "published": true,
+      "createdAt": 1798259695583
+    },
+    {
+      "id": "tfKHX5W5f0GmJY5P8cVh",
+      "title": "Пассакалья",
+      "poemSlug": "",
+      "file": "1798259086598-_1_.m4a",
+      "sunoStyle": "Baroque passacaglia, solemn slow vocal lament, strict triple meter 3/4 around 60 BPM, continuous repeating bass ostinato throughout the whole song, baroque chamber ensemble: harpsichord, pipe organ, cello, violins and strings, expressive mature male baritone vocals, male vocals only, each verse a new variation over the same ostinato, mournful majestic meditative character, philosophical and elegiac, minor key, spacious cathedral-like reverberation, no drums, no pop elements, no electric instruments, opens with spoken word male narration",
+      "sunoLyrics": "[Spoken Word Intro]\n\"Пассакалья\"\nПесня на слова Павла Сумина\n(spoken solemnly and quietly, warm male voice, free speech rhythm, no melody, over the first statement of the bass ostinato and soft organ)\n\n[Instrumental Intro]\n(solemn bass ostinato stated alone, harpsichord and pipe organ, strings joining, slow processional tempo)\n\n[Verse 1]\n(quiet solemn narration over the ostinato, grave and tender, harpsichord accompaniment)\nВот умер ты и тихо воспарил,\nстав океаном грусти и печали.\nТы потерял всех тех, кого любил,\nа не тебя живые потеряли.\n\n[Verse 2]\n(deeper grief, intimate sorrowful delivery, cello and strings under the voice)\nТебе уж никогда не видеть их,\nне приласкать, не вытереть их слёзы.\nДля них, ушедших от тебя живых,\nтеперь уж недоступны твои грёзы.\n\n[Verse 3]\n(the ostinato grows into the great motif of loneliness, fuller strings, solemn build)\nИ хоть ты снился с теми, кто не жив,\nтебе их тоже не увидеть боле.\nВеликий одиночества мотив\nзвучит в тебе, когда ты в общем поле.\n\n[Instrumental Interlude]\n(brief ostinato variation, strings and organ alone, mournful, short)\n\n[Verse 4]\n(philosophical climax, organ swell, measured passionate delivery)\nБиение живых ещё сердец\nя слышу голос будущих пророчеств,\nведь жизнь, рождение, зачатие, наконец, —\nэто слияние различных одиночеств.\n\n[Verse 5]\n(luminous hopeful turn, warmer lighter colors over the same ostinato, gentle majesty)\nЕсть чудная в природе красота\nВ том убеждении, что живем мы вечно\nИ всех Евангелистов доброта,\nСчитающих что смерть бесчеловечна.\n\n[Verse 6]\n(monumental quiet conclusion, unhurried, voice sinking into the fading ostinato)\nЗа счастье жить мы смертью заплатили.\nВ восторге бытия нам не решить,\nчто лучше: жизнь вкусив лежать в могиле,\nили вечным камнем памятника быть\n\n\n[Outro]\n(bass ostinato and strings fading out slowly, eternal stillness",
+      "duration": 297,
+      "published": true,
+      "createdAt": 1798259095352
+    }
+  ],
+  "about": {
+    "authorName": "Павел Сумин",
+    "subtitle": "Стихи и песни",
+    "bio": "Павел Сумин — поэт. Ему за восемьдесят, и последние годы он не видит, но стихи не оставляют его: он держит их в памяти и произносит вслух.\n\nЗа плечами — более сорока стихотворений: философские размышления о жизни и времени, строки о любви, тёплые посвящения дочерям и сыновьям, шутливые куплеты.\n\nМногие стихи стали песнями: текст Павла ложится в основу, а музыка рождается при помощи Suno. Так собрался этот сайт — семейный архив и открытая дверь для каждого, кто захочет послушать.",
+    "portraitPath": "https://firebasestorage.googleapis.com/v0/b/pavel-sumin-poetry.firebasestorage.app/o/images%2F1798258688467-Screenshot_2026-12-25_at_11.17.54_PM.png?alt=media&token=595bbb65-9669-4bbf-8c6f-55ff3eb15ada",
+    "portraitFile": "images/1798258688467-Screenshot_2026-12-25_at_11.17.54_PM.png"
+  }
+}

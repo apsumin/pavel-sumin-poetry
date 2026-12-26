@@ -34,6 +34,17 @@ export default function AdminApp() {
     setTimeout(() => setToast(""), 2500);
   }, []);
 
+  /* Ask the server to refresh the cached public pages right after an edit,
+     so the change is visible to the next visitor within seconds. */
+  const notifyRevalidate = (slug?: string) => {
+    if (isDemo) return;
+    fetch("/api/revalidate", {
+      method: "POST",
+      headers: { "x-admin-path": window.location.pathname.replace(/^\/+/, "") },
+      body: JSON.stringify(slug ? { slug } : {}),
+    }).catch(() => {});
+  };
+
   /* ── auth ── */
   useEffect(() => {
     if (isDemo) return;
@@ -149,6 +160,7 @@ export default function AdminApp() {
     const { addDoc, collection, doc, updateDoc } = await import("firebase/firestore");
     if (isNew) await addDoc(collection(fb.db, "poems"), poemToData(p));
     else await updateDoc(doc(fb.db, "poems", p.id), poemToData(p));
+    notifyRevalidate(p.slug);
   };
 
   const deletePoem = async (id: string) => {
@@ -159,6 +171,7 @@ export default function AdminApp() {
     const fb = getFirebase()!;
     const { collection, deleteDoc, doc } = await import("firebase/firestore");
     await deleteDoc(doc(fb.db, "poems", id));
+    notifyRevalidate();
   };
 
   const saveSong = async (s: Song, isNew: boolean) => {
@@ -170,6 +183,7 @@ export default function AdminApp() {
     const { addDoc, collection, doc, updateDoc } = await import("firebase/firestore");
     if (isNew) await addDoc(collection(fb.db, "songs"), songToData(s));
     else await updateDoc(doc(fb.db, "songs", s.id), songToData(s));
+    notifyRevalidate(s.poemId);
   };
 
   const deleteSong = async (id: string) => {
@@ -180,6 +194,7 @@ export default function AdminApp() {
     const fb = getFirebase()!;
     const { collection, deleteDoc, doc } = await import("firebase/firestore");
     await deleteDoc(doc(fb.db, "songs", id));
+    notifyRevalidate();
   };
 
   const saveSettings = async (s: Settings) => {
@@ -189,6 +204,7 @@ export default function AdminApp() {
     const fb = getFirebase()!;
     const { doc, setDoc } = await import("firebase/firestore");
     await setDoc(doc(fb.db, "settings", "about"), settingsToData(s), { merge: true });
+    notifyRevalidate();
   };
 
   /* ── render ── */

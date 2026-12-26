@@ -56,7 +56,64 @@ const admin = require("firebase-admin");
 admin.initializeApp({ credential: admin.credential.cert(require(keyPath)) });
 
 const db = admin.firestore();
-const bucket = admin.storage().bucket();
+
+/*
+ * Resolve the project's Cloud Storage bucket — lazily, only when an
+ * upload is actually needed. The Admin SDK cannot GUESS the default
+ * bucket (for projects created after Oct 2024 it is
+ * <projectId>.firebasestorage.app, not <projectId>.appspot.com, and
+ * bucket() without a name throws), so we try, in order:
+ *   1. STORAGE_BUCKET environment variable
+ *   2. .env NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET (the value the site uses)
+ *   3. <projectId>.firebasestorage.app  (default for new projects)
+ *   4. <projectId>.appspot.com          (default for older projects)
+ * Candidates 3 and 4 are verified to exist before use.
+ */
+let _bucket = null;
+async function getBucket() {
+  if (_bucket) return _bucket;
+  const storage = admin.storage();
+  const projectId = admin.app().options.projectId;
+  const candidates = [];
+  if (process.env.STORAGE_BUCKET) {
+    candidates.push([process.env.STORAGE_BUCKET, "STORAGE_BUCKET env variable"]);
+  }
+  const envPath = resolve(root, ".env");
+  if (existsSync(envPath)) {
+    const m = readFileSync(envPath, "utf8").match(
+      /^NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET\s*=\s*"?([^"\s]+)"?/m
+    );
+    if (m) candidates.push([m[1], ".env NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET"]);
+  }
+  if (projectId) {
+    candidates.push([`${projectId}.firebasestorage.app`, "default for projects created after Oct 2024"]);
+    candidates.push([`${projectId}.appspot.com`, "default for older projects"]);
+  }
+  for (const [name, why] of candidates) {
+    try {
+      await storage.bucket(name).getMetadata();
+      console.log(`Storage bucket: ${name} (${why})`);
+      return (_bucket = storage.bucket(name));
+    } catch (e) {
+      const notFound =
+        (e?.code ?? e?.status) === 404 ||
+        /404|Not Found|NoSuchBucket/i.test(String(e?.message ?? e));
+      if (notFound) {
+        console.log(`  bucket does not exist: ${name} (${why})`);
+        continue;
+      }
+      // exists but could not be verified — accept, let the upload surface any real error
+      console.log(`Storage bucket: ${name} (${why}, not verified)`);
+      return (_bucket = storage.bucket(name));
+    }
+  }
+  if (candidates.length) {
+    const [name, why] = candidates[0];
+    console.log(`Storage bucket: ${name} (${why}, could not verify — using anyway)`);
+    return (_bucket = storage.bucket(name));
+  }
+  return (_bucket = storage.bucket()); // throws the descriptive error
+}
 
 const CATEGORIES = ["philosophy", "love", "daughters", "sons", "humor", "other"];
 const now = Date.now();
@@ -107,12 +164,15 @@ async function importSongs() {
       sizeBytes = statSync(filePath).size;
       const dest = `audio/${s.file.replace(/[^\w.\-]+/g, "_")}`;
       if (!DRY) {
+        const bucket = await getBucket();
         await bucket.upload(filePath, {
           destination: dest,
           metadata: { contentType: "audio/mp4" },
         });
+        audioUrl = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(dest)}?alt=media`;
+      } else {
+        audioUrl = `[dry-run] would upload ${dest}`;
       }
-      audioUrl = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(dest)}?alt=media`;
       console.log(DRY ? "[dry] upload:" : "uploaded:", dest);
     }
     const poemId = s.poemSlug || s.poem || "";
@@ -138,14 +198,46 @@ async function importSongs() {
   }
 }
 
+const IMAGE_TYPES = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+};
+
 async function importAbout() {
   const about = manifest.about;
   if (!about) return;
+  // Optional local portrait file (relative to content/, e.g. "images/p.jpg")
+  // — used when restoring a backup: re-uploads the portrait and points the
+  // settings at the new URL. Takes precedence over portraitPath.
+  let portraitPath = about.portraitPath ?? "";
+  if (about.portraitFile) {
+    const filePath = resolve(root, "content", about.portraitFile);
+    if (!existsSync(filePath)) {
+      console.error("portrait file not found, using portraitPath instead:", filePath);
+    } else {
+      const ext = filePath.slice(filePath.lastIndexOf(".")).toLowerCase();
+      const dest = `images/${filePath.split(/[\\/]/).pop().replace(/[^\w.\-]+/g, "_")}`;
+      if (!DRY) {
+        const bucket = await getBucket();
+        await bucket.upload(filePath, {
+          destination: dest,
+          metadata: { contentType: IMAGE_TYPES[ext] || "application/octet-stream" },
+        });
+        portraitPath = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(dest)}?alt=media`;
+      } else {
+        portraitPath = `[dry-run] would upload ${dest}`;
+      }
+      console.log(DRY ? "[dry] upload portrait:" : "uploaded portrait:", dest);
+    }
+  }
   const data = {
     authorName: about.authorName ?? "Павел Сумин",
     subtitle: about.subtitle ?? "Стихи и песни",
     bio: (about.bio ?? "").replace(/\r\n/g, "\n"),
-    portraitPath: about.portraitPath ?? "",
+    portraitPath,
   };
   if (DRY) {
     console.log("[dry] about settings");

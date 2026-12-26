@@ -1,0 +1,12 @@
+Backup of the Pavel Sumin site — Sat Dec 26 2026 16:51:51 GMT-0500 (Eastern Standard Time)
+
+Poems:      2
+Songs:      2  (audio files downloaded: 2)
+Portrait:   images/1798258688467-Screenshot_2026-12-25_at_11.17.54_PM.png
+
+To restore into a FRESH Firebase project (or to re-import after an accident):
+  1. Copy this whole folder over the project root
+     (content/import.json + content/audio/ + content/images/ line up).
+  2. Put your service-account.json of the TARGET project in the project root.
+  3. Run:  node scripts/import-data.mjs
+Re-running is safe: poems are keyed by slug, songs by id — updated, not duplicated.

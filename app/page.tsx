@@ -1,7 +1,7 @@
 import { getPoems, getSettings, getSongs } from "@/lib/data";
 import HomeView from "@/components/home-view";
 
-export const revalidate = 60;
+export const revalidate = 10;
 
 export default async function HomePage() {
   const [settings, poems, songs] = await Promise.all([
