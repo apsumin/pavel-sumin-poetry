@@ -169,7 +169,7 @@ In the Firebase console for `pavel-sumin-poetry`:
    `NEXT_PUBLIC_FIREBASE_APP_ID`; verify the three pre-filled lines — they
    already say `pavel-sumin-poetry` (adjust if your Project ID has a suffix,
    and match the exact bucket name from the config snippet).
-
+                                             
    Optionally set `ADMIN_SECRET_PATH` — the secret admin URL segment (default
    `admin-x7k2`). **Set it before the first deploy and keep it private.**
 

@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "pavel-sumin-poetry"
-  }
+    "default": "pavel-sumin-poetry",
+    "staging": "pavel-sumin-poetry"
+  },
+  "targets": {},
+  "etags": {}
 }
